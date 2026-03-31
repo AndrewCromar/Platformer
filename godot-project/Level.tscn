@@ -1,24 +1,412 @@
-[gd_scene format=4 uid="uid://cj6okjj6a5qgh"]
+[gd_scene load_steps=18 format=4 uid="uid://cj6okjj6a5qgh"]
 
-[ext_resource type="Texture2D" uid="uid://cm8q60ltn1xjk" path="res://block_black_32x32.png" id="1"]
 [ext_resource type="PackedScene" path="res://Player.tscn" id="2"]
+[ext_resource type="Script" path="res://RoomCamera.gd" id="3"]
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_t7iv1"]
-texture = ExtResource("1")
-texture_region_size = Vector2i(32, 32)
-0:0/0 = 0
-0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+[sub_resource type="RectangleShape2D" id="room_shape"]
+size = Vector2(1920, 1080)
 
-[sub_resource type="TileSet" id="TileSet_2nifc"]
-tile_size = Vector2i(32, 32)
-physics_layer_0/collision_layer = 1
-sources/0 = SubResource("TileSetAtlasSource_t7iv1")
+[sub_resource type="RectangleShape2D" id="floor_h"]
+size = Vector2(1920, 40)
 
-[node name="Level" type="Node2D" unique_id=824886718]
+[sub_resource type="RectangleShape2D" id="floor_half_left"]
+size = Vector2(760, 40)
 
-[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=2010418616]
-tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAACAAAAAAAAAAAAAAADAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAFAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAHAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAJAAAAAAAAAAAAAAAKAAAAAAAAAAAAAAALAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAANAAAAAAAAAAAAAAAOAAAAAAAAAAAAAAAPAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAARAAAAAAAAAAAAAAASAAAAAAAAAAAAAAATAAAAAAAAAAAAAAAUAAAAAAAAAAAAAAAVAAAAAAAAAAAAAAAWAAAAAAAAAAAAAAAXAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAZAAAAAAAAAAAAAAAaAAAAAAAAAAAAAAAbAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAAdAAAAAAAAAAAAAAAeAAAAAAAAAAAAAAAfAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAhAAAAAAAAAAAAAAAiAAAAAAAAAAAAAAAjAAAAAAAAAAAAAAAjAAEAAAAAAAAAAAAjAAIAAAAAAAAAAAAjAAMAAAAAAAAAAAAjAAQAAAAAAAAAAAAjAAUAAAAAAAAAAAAjAAYAAAAAAAAAAAAjAAcAAAAAAAAAAAAjAAgAAAAAAAAAAAAjAAkAAAAAAAAAAAAjAAoAAAAAAAAAAAAjAAsAAAAAAAAAAAAjAAwAAAAAAAAAAAAjAA0AAAAAAAAAAAAjAA4AAAAAAAAAAAAjAA8AAAAAAAAAAAAjABAAAAAAAAAAAAAjABEAAAAAAAAAAAAjABIAAAAAAAAAAAAjABMAAAAAAAAAAAAAABMAAAAAAAAAAAABABMAAAAAAAAAAAACABMAAAAAAAAAAAADABMAAAAAAAAAAAAEABMAAAAAAAAAAAAFABMAAAAAAAAAAAAGABMAAAAAAAAAAAAHABMAAAAAAAAAAAAIABMAAAAAAAAAAAAJABMAAAAAAAAAAAAKABMAAAAAAAAAAAALABMAAAAAAAAAAAAMABMAAAAAAAAAAAANABMAAAAAAAAAAAAOABMAAAAAAAAAAAAPABMAAAAAAAAAAAAQABMAAAAAAAAAAAARABMAAAAAAAAAAAASABMAAAAAAAAAAAATABMAAAAAAAAAAAAUABMAAAAAAAAAAAAVABMAAAAAAAAAAAAWABMAAAAAAAAAAAAXABMAAAAAAAAAAAAYABMAAAAAAAAAAAAZABMAAAAAAAAAAAAaABMAAAAAAAAAAAAbABMAAAAAAAAAAAAcABMAAAAAAAAAAAAdABMAAAAAAAAAAAAeABMAAAAAAAAAAAAfABMAAAAAAAAAAAAgABMAAAAAAAAAAAAhABMAAAAAAAAAAAAiABMAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAUAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAkAAAAAAAAAAAAAAAoAAAAAAAAAAAAAAAsAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAA0AAAAAAAAAAAAAAA4AAAAAAAAAAAAAAA8AAAAAAAAAAAAAABAAAAAAAAAAAAAAABEAAAAAAAAAAAAAABIAAAAAAAAAAAAJAA8AAAAAAAAAAAAJABAAAAAAAAAAAAAJABEAAAAAAAAAAAAJABIAAAAAAAAAAAAKAA8AAAAAAAAAAAAKABAAAAAAAAAAAAAKABEAAAAAAAAAAAAKABIAAAAAAAAAAAALAA8AAAAAAAAAAAALABAAAAAAAAAAAAALABEAAAAAAAAAAAALABIAAAAAAAAAAAAMAA8AAAAAAAAAAAAMABAAAAAAAAAAAAAMABEAAAAAAAAAAAAMABIAAAAAAAAAAAAZAA4AAAAAAAAAAAAZAA8AAAAAAAAAAAAZABAAAAAAAAAAAAAZABEAAAAAAAAAAAAZABIAAAAAAAAAAAAaAA4AAAAAAAAAAAAaAA8AAAAAAAAAAAAaABAAAAAAAAAAAAAaABEAAAAAAAAAAAAaABIAAAAAAAAAAAAbAA4AAAAAAAAAAAAbAA8AAAAAAAAAAAAbABAAAAAAAAAAAAAbABEAAAAAAAAAAAAbABIAAAAAAAAAAAAcAA4AAAAAAAAAAAAcAA8AAAAAAAAAAAAcABAAAAAAAAAAAAAcABEAAAAAAAAAAAAcABIAAAAAAAAAAAAdAA4AAAAAAAAAAAAdAA8AAAAAAAAAAAAdABAAAAAAAAAAAAAdABEAAAAAAAAAAAAdABIAAAAAAAAAAAARAA8AAAAAAAAAAAASAA8AAAAAAAAAAAATAA8AAAAAAAAAAAAUAA8AAAAAAAAAAAAEAAUAAAAAAAAAAAAEAAYAAAAAAAAAAAAEAAcAAAAAAAAAAAAEAAgAAAAAAAAAAAAEAAkAAAAAAAAAAAAEAAoAAAAAAAAAAAAEAAsAAAAAAAAAAAAEAAwAAAAAAAAAAAAEAA0AAAAAAAAAAAAEAA4AAAAAAAAAAAAFAAUAAAAAAAAAAAAGAAUAAAAAAAAAAAAHAAUAAAAAAAAAAAAIAAUAAAAAAAAAAAAJAAUAAAAAAAAAAAAKAAUAAAAAAAAAAAALAAUAAAAAAAAAAAA=")
-tile_set = SubResource("TileSet_2nifc")
+[sub_resource type="RectangleShape2D" id="floor_half_right"]
+size = Vector2(760, 40)
 
-[node name="Player" parent="." unique_id=2005157592 instance=ExtResource("2")]
-position = Vector2(607, 302)
+[sub_resource type="RectangleShape2D" id="ceiling_thick"]
+size = Vector2(1920, 400)
+
+[sub_resource type="RectangleShape2D" id="ceiling_half_left"]
+size = Vector2(760, 40)
+
+[sub_resource type="RectangleShape2D" id="ceiling_half_right"]
+size = Vector2(760, 40)
+
+[sub_resource type="RectangleShape2D" id="wall_v_full"]
+size = Vector2(40, 1080)
+
+[sub_resource type="RectangleShape2D" id="wall_v_half"]
+size = Vector2(40, 680)
+
+[sub_resource type="RectangleShape2D" id="step_shape"]
+size = Vector2(300, 40)
+
+[sub_resource type="RectangleShape2D" id="column_shape"]
+size = Vector2(60, 600)
+
+[sub_resource type="RectangleShape2D" id="plat_wide"]
+size = Vector2(400, 40)
+
+[sub_resource type="RectangleShape2D" id="plat_med"]
+size = Vector2(240, 40)
+
+[sub_resource type="RectangleShape2D" id="wallblock_shape"]
+size = Vector2(60, 400)
+
+; ==================== LEVEL ROOT ====================
+
+[node name="Level" type="Node2D"]
+
+; ==================== CAMERA ====================
+
+[node name="RoomCamera" type="Camera2D" parent="."]
+position = Vector2(2880, 540)
+script = ExtResource("3")
+transition_speed = 8.0
+player_path = NodePath("../Player")
+rooms_path = NodePath("../Rooms")
+
+; ==================== ROOMS ====================
+
+[node name="Rooms" type="Node2D" parent="."]
+
+[node name="RoomA" type="Area2D" parent="Rooms"]
+position = Vector2(960, 540)
+monitoring = false
+monitorable = false
+collision_layer = 0
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/RoomA"]
+shape = SubResource("room_shape")
+
+[node name="RoomB" type="Area2D" parent="Rooms"]
+position = Vector2(2880, 540)
+monitoring = false
+monitorable = false
+collision_layer = 0
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/RoomB"]
+shape = SubResource("room_shape")
+
+[node name="RoomC" type="Area2D" parent="Rooms"]
+position = Vector2(960, 1620)
+monitoring = false
+monitorable = false
+collision_layer = 0
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/RoomC"]
+shape = SubResource("room_shape")
+
+[node name="RoomD" type="Area2D" parent="Rooms"]
+position = Vector2(2880, 1620)
+monitoring = false
+monitorable = false
+collision_layer = 0
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/RoomD"]
+shape = SubResource("room_shape")
+
+; ==================== ROOM A (top-left): Staircase platforms ====================
+
+[node name="RoomA_Geo" type="Node2D" parent="."]
+
+[node name="FloorLeft" type="StaticBody2D" parent="RoomA_Geo"]
+position = Vector2(380, 1060)
+[node name="Shape" type="CollisionShape2D" parent="RoomA_Geo/FloorLeft"]
+shape = SubResource("floor_half_left")
+[node name="Visual" type="Polygon2D" parent="RoomA_Geo/FloorLeft"]
+polygon = PackedVector2Array(-380, -20, 380, -20, 380, 20, -380, 20)
+color = Color(0.8, 0.8, 0.8, 1)
+
+[node name="FloorRight" type="StaticBody2D" parent="RoomA_Geo"]
+position = Vector2(1540, 1060)
+[node name="Shape" type="CollisionShape2D" parent="RoomA_Geo/FloorRight"]
+shape = SubResource("floor_half_right")
+[node name="Visual" type="Polygon2D" parent="RoomA_Geo/FloorRight"]
+polygon = PackedVector2Array(-380, -20, 380, -20, 380, 20, -380, 20)
+color = Color(0.8, 0.8, 0.8, 1)
+
+[node name="Ceiling" type="StaticBody2D" parent="RoomA_Geo"]
+position = Vector2(960, 20)
+[node name="Shape" type="CollisionShape2D" parent="RoomA_Geo/Ceiling"]
+shape = SubResource("floor_h")
+[node name="Visual" type="Polygon2D" parent="RoomA_Geo/Ceiling"]
+polygon = PackedVector2Array(-960, -20, 960, -20, 960, 20, -960, 20)
+color = Color(0.8, 0.8, 0.8, 1)
+
+[node name="LeftWall" type="StaticBody2D" parent="RoomA_Geo"]
+position = Vector2(20, 540)
+[node name="Shape" type="CollisionShape2D" parent="RoomA_Geo/LeftWall"]
+shape = SubResource("wall_v_full")
+[node name="Visual" type="Polygon2D" parent="RoomA_Geo/LeftWall"]
+polygon = PackedVector2Array(-20, -540, 20, -540, 20, 540, -20, 540)
+color = Color(0.8, 0.8, 0.8, 1)
+
+[node name="RightWall" type="StaticBody2D" parent="RoomA_Geo"]
+position = Vector2(1900, 340)
+[node name="Shape" type="CollisionShape2D" parent="RoomA_Geo/RightWall"]
+shape = SubResource("wall_v_half")
+[node name="Visual" type="Polygon2D" parent="RoomA_Geo/RightWall"]
+polygon = PackedVector2Array(-20, -340, 20, -340, 20, 340, -20, 340)
+color = Color(0.8, 0.8, 0.8, 1)
+
+[node name="Step1" type="StaticBody2D" parent="RoomA_Geo"]
+position = Vector2(400, 900)
+[node name="Shape" type="CollisionShape2D" parent="RoomA_Geo/Step1"]
+shape = SubResource("step_shape")
+[node name="Visual" type="Polygon2D" parent="RoomA_Geo/Step1"]
+polygon = PackedVector2Array(-150, -20, 150, -20, 150, 20, -150, 20)
+color = Color(0.6, 0.6, 0.6, 1)
+
+[node name="Step2" type="StaticBody2D" parent="RoomA_Geo"]
+position = Vector2(700, 740)
+[node name="Shape" type="CollisionShape2D" parent="RoomA_Geo/Step2"]
+shape = SubResource("step_shape")
+[node name="Visual" type="Polygon2D" parent="RoomA_Geo/Step2"]
+polygon = PackedVector2Array(-150, -20, 150, -20, 150, 20, -150, 20)
+color = Color(0.6, 0.6, 0.6, 1)
+
+[node name="Step3" type="StaticBody2D" parent="RoomA_Geo"]
+position = Vector2(1000, 580)
+[node name="Shape" type="CollisionShape2D" parent="RoomA_Geo/Step3"]
+shape = SubResource("step_shape")
+[node name="Visual" type="Polygon2D" parent="RoomA_Geo/Step3"]
+polygon = PackedVector2Array(-150, -20, 150, -20, 150, 20, -150, 20)
+color = Color(0.6, 0.6, 0.6, 1)
+
+[node name="Step4" type="StaticBody2D" parent="RoomA_Geo"]
+position = Vector2(1400, 420)
+[node name="Shape" type="CollisionShape2D" parent="RoomA_Geo/Step4"]
+shape = SubResource("step_shape")
+[node name="Visual" type="Polygon2D" parent="RoomA_Geo/Step4"]
+polygon = PackedVector2Array(-150, -20, 150, -20, 150, 20, -150, 20)
+color = Color(0.6, 0.6, 0.6, 1)
+
+; ==================== ROOM B (top-right): Wall-jump columns ====================
+
+[node name="RoomB_Geo" type="Node2D" parent="."]
+
+[node name="FloorLeft" type="StaticBody2D" parent="RoomB_Geo"]
+position = Vector2(2300, 1060)
+[node name="Shape" type="CollisionShape2D" parent="RoomB_Geo/FloorLeft"]
+shape = SubResource("floor_half_left")
+[node name="Visual" type="Polygon2D" parent="RoomB_Geo/FloorLeft"]
+polygon = PackedVector2Array(-380, -20, 380, -20, 380, 20, -380, 20)
+color = Color(0.8, 0.8, 0.8, 1)
+
+[node name="FloorRight" type="StaticBody2D" parent="RoomB_Geo"]
+position = Vector2(3460, 1060)
+[node name="Shape" type="CollisionShape2D" parent="RoomB_Geo/FloorRight"]
+shape = SubResource("floor_half_right")
+[node name="Visual" type="Polygon2D" parent="RoomB_Geo/FloorRight"]
+polygon = PackedVector2Array(-380, -20, 380, -20, 380, 20, -380, 20)
+color = Color(0.8, 0.8, 0.8, 1)
+
+[node name="Ceiling" type="StaticBody2D" parent="RoomB_Geo"]
+position = Vector2(2880, 20)
+[node name="Shape" type="CollisionShape2D" parent="RoomB_Geo/Ceiling"]
+shape = SubResource("floor_h")
+[node name="Visual" type="Polygon2D" parent="RoomB_Geo/Ceiling"]
+polygon = PackedVector2Array(-960, -20, 960, -20, 960, 20, -960, 20)
+color = Color(0.8, 0.8, 0.8, 1)
+
+[node name="RightWall" type="StaticBody2D" parent="RoomB_Geo"]
+position = Vector2(3820, 540)
+[node name="Shape" type="CollisionShape2D" parent="RoomB_Geo/RightWall"]
+shape = SubResource("wall_v_full")
+[node name="Visual" type="Polygon2D" parent="RoomB_Geo/RightWall"]
+polygon = PackedVector2Array(-20, -540, 20, -540, 20, 540, -20, 540)
+color = Color(0.8, 0.8, 0.8, 1)
+
+[node name="LeftWall" type="StaticBody2D" parent="RoomB_Geo"]
+position = Vector2(1940, 340)
+[node name="Shape" type="CollisionShape2D" parent="RoomB_Geo/LeftWall"]
+shape = SubResource("wall_v_half")
+[node name="Visual" type="Polygon2D" parent="RoomB_Geo/LeftWall"]
+polygon = PackedVector2Array(-20, -340, 20, -340, 20, 340, -20, 340)
+color = Color(0.8, 0.8, 0.8, 1)
+
+[node name="Column1" type="StaticBody2D" parent="RoomB_Geo"]
+position = Vector2(2300, 700)
+[node name="Shape" type="CollisionShape2D" parent="RoomB_Geo/Column1"]
+shape = SubResource("column_shape")
+[node name="Visual" type="Polygon2D" parent="RoomB_Geo/Column1"]
+polygon = PackedVector2Array(-30, -300, 30, -300, 30, 300, -30, 300)
+color = Color(0.6, 0.6, 0.6, 1)
+
+[node name="Column2" type="StaticBody2D" parent="RoomB_Geo"]
+position = Vector2(2600, 500)
+[node name="Shape" type="CollisionShape2D" parent="RoomB_Geo/Column2"]
+shape = SubResource("column_shape")
+[node name="Visual" type="Polygon2D" parent="RoomB_Geo/Column2"]
+polygon = PackedVector2Array(-30, -300, 30, -300, 30, 300, -30, 300)
+color = Color(0.6, 0.6, 0.6, 1)
+
+[node name="Column3" type="StaticBody2D" parent="RoomB_Geo"]
+position = Vector2(3100, 600)
+[node name="Shape" type="CollisionShape2D" parent="RoomB_Geo/Column3"]
+shape = SubResource("column_shape")
+[node name="Visual" type="Polygon2D" parent="RoomB_Geo/Column3"]
+polygon = PackedVector2Array(-30, -300, 30, -300, 30, 300, -30, 300)
+color = Color(0.6, 0.6, 0.6, 1)
+
+[node name="Column4" type="StaticBody2D" parent="RoomB_Geo"]
+position = Vector2(3400, 450)
+[node name="Shape" type="CollisionShape2D" parent="RoomB_Geo/Column4"]
+shape = SubResource("column_shape")
+[node name="Visual" type="Polygon2D" parent="RoomB_Geo/Column4"]
+polygon = PackedVector2Array(-30, -300, 30, -300, 30, 300, -30, 300)
+color = Color(0.6, 0.6, 0.6, 1)
+
+; ==================== ROOM C (bottom-left): Dash gaps ====================
+
+[node name="RoomC_Geo" type="Node2D" parent="."]
+
+[node name="Floor" type="StaticBody2D" parent="RoomC_Geo"]
+position = Vector2(960, 2140)
+[node name="Shape" type="CollisionShape2D" parent="RoomC_Geo/Floor"]
+shape = SubResource("floor_h")
+[node name="Visual" type="Polygon2D" parent="RoomC_Geo/Floor"]
+polygon = PackedVector2Array(-960, -20, 960, -20, 960, 20, -960, 20)
+color = Color(0.8, 0.8, 0.8, 1)
+
+[node name="CeilingLeft" type="StaticBody2D" parent="RoomC_Geo"]
+position = Vector2(380, 1100)
+[node name="Shape" type="CollisionShape2D" parent="RoomC_Geo/CeilingLeft"]
+shape = SubResource("ceiling_half_left")
+[node name="Visual" type="Polygon2D" parent="RoomC_Geo/CeilingLeft"]
+polygon = PackedVector2Array(-380, -20, 380, -20, 380, 20, -380, 20)
+color = Color(0.8, 0.8, 0.8, 1)
+
+[node name="CeilingRight" type="StaticBody2D" parent="RoomC_Geo"]
+position = Vector2(1540, 1100)
+[node name="Shape" type="CollisionShape2D" parent="RoomC_Geo/CeilingRight"]
+shape = SubResource("ceiling_half_right")
+[node name="Visual" type="Polygon2D" parent="RoomC_Geo/CeilingRight"]
+polygon = PackedVector2Array(-380, -20, 380, -20, 380, 20, -380, 20)
+color = Color(0.8, 0.8, 0.8, 1)
+
+[node name="LeftWall" type="StaticBody2D" parent="RoomC_Geo"]
+position = Vector2(20, 1620)
+[node name="Shape" type="CollisionShape2D" parent="RoomC_Geo/LeftWall"]
+shape = SubResource("wall_v_full")
+[node name="Visual" type="Polygon2D" parent="RoomC_Geo/LeftWall"]
+polygon = PackedVector2Array(-20, -540, 20, -540, 20, 540, -20, 540)
+color = Color(0.8, 0.8, 0.8, 1)
+
+[node name="RightWall" type="StaticBody2D" parent="RoomC_Geo"]
+position = Vector2(1900, 1820)
+[node name="Shape" type="CollisionShape2D" parent="RoomC_Geo/RightWall"]
+shape = SubResource("wall_v_half")
+[node name="Visual" type="Polygon2D" parent="RoomC_Geo/RightWall"]
+polygon = PackedVector2Array(-20, -340, 20, -340, 20, 340, -20, 340)
+color = Color(0.8, 0.8, 0.8, 1)
+
+[node name="Platform1" type="StaticBody2D" parent="RoomC_Geo"]
+position = Vector2(250, 1900)
+[node name="Shape" type="CollisionShape2D" parent="RoomC_Geo/Platform1"]
+shape = SubResource("plat_wide")
+[node name="Visual" type="Polygon2D" parent="RoomC_Geo/Platform1"]
+polygon = PackedVector2Array(-200, -20, 200, -20, 200, 20, -200, 20)
+color = Color(0.6, 0.6, 0.6, 1)
+
+[node name="Platform2" type="StaticBody2D" parent="RoomC_Geo"]
+position = Vector2(850, 1900)
+[node name="Shape" type="CollisionShape2D" parent="RoomC_Geo/Platform2"]
+shape = SubResource("plat_wide")
+[node name="Visual" type="Polygon2D" parent="RoomC_Geo/Platform2"]
+polygon = PackedVector2Array(-200, -20, 200, -20, 200, 20, -200, 20)
+color = Color(0.6, 0.6, 0.6, 1)
+
+[node name="Platform3" type="StaticBody2D" parent="RoomC_Geo"]
+position = Vector2(1500, 1900)
+[node name="Shape" type="CollisionShape2D" parent="RoomC_Geo/Platform3"]
+shape = SubResource("plat_wide")
+[node name="Visual" type="Polygon2D" parent="RoomC_Geo/Platform3"]
+polygon = PackedVector2Array(-200, -20, 200, -20, 200, 20, -200, 20)
+color = Color(0.6, 0.6, 0.6, 1)
+
+; ==================== ROOM D (bottom-right): Mixed platforms ====================
+
+[node name="RoomD_Geo" type="Node2D" parent="."]
+
+[node name="Floor" type="StaticBody2D" parent="RoomD_Geo"]
+position = Vector2(2880, 2140)
+[node name="Shape" type="CollisionShape2D" parent="RoomD_Geo/Floor"]
+shape = SubResource("floor_h")
+[node name="Visual" type="Polygon2D" parent="RoomD_Geo/Floor"]
+polygon = PackedVector2Array(-960, -20, 960, -20, 960, 20, -960, 20)
+color = Color(0.8, 0.8, 0.8, 1)
+
+[node name="CeilingLeft" type="StaticBody2D" parent="RoomD_Geo"]
+position = Vector2(2300, 1100)
+[node name="Shape" type="CollisionShape2D" parent="RoomD_Geo/CeilingLeft"]
+shape = SubResource("ceiling_half_left")
+[node name="Visual" type="Polygon2D" parent="RoomD_Geo/CeilingLeft"]
+polygon = PackedVector2Array(-380, -20, 380, -20, 380, 20, -380, 20)
+color = Color(0.8, 0.8, 0.8, 1)
+
+[node name="CeilingRight" type="StaticBody2D" parent="RoomD_Geo"]
+position = Vector2(3460, 1100)
+[node name="Shape" type="CollisionShape2D" parent="RoomD_Geo/CeilingRight"]
+shape = SubResource("ceiling_half_right")
+[node name="Visual" type="Polygon2D" parent="RoomD_Geo/CeilingRight"]
+polygon = PackedVector2Array(-380, -20, 380, -20, 380, 20, -380, 20)
+color = Color(0.8, 0.8, 0.8, 1)
+
+[node name="RightWall" type="StaticBody2D" parent="RoomD_Geo"]
+position = Vector2(3820, 1620)
+[node name="Shape" type="CollisionShape2D" parent="RoomD_Geo/RightWall"]
+shape = SubResource("wall_v_full")
+[node name="Visual" type="Polygon2D" parent="RoomD_Geo/RightWall"]
+polygon = PackedVector2Array(-20, -540, 20, -540, 20, 540, -20, 540)
+color = Color(0.8, 0.8, 0.8, 1)
+
+[node name="LeftWall" type="StaticBody2D" parent="RoomD_Geo"]
+position = Vector2(1940, 1820)
+[node name="Shape" type="CollisionShape2D" parent="RoomD_Geo/LeftWall"]
+shape = SubResource("wall_v_half")
+[node name="Visual" type="Polygon2D" parent="RoomD_Geo/LeftWall"]
+polygon = PackedVector2Array(-20, -340, 20, -340, 20, 340, -20, 340)
+color = Color(0.8, 0.8, 0.8, 1)
+
+[node name="Plat1" type="StaticBody2D" parent="RoomD_Geo"]
+position = Vector2(2200, 1950)
+[node name="Shape" type="CollisionShape2D" parent="RoomD_Geo/Plat1"]
+shape = SubResource("plat_med")
+[node name="Visual" type="Polygon2D" parent="RoomD_Geo/Plat1"]
+polygon = PackedVector2Array(-120, -20, 120, -20, 120, 20, -120, 20)
+color = Color(0.6, 0.6, 0.6, 1)
+
+[node name="Plat2" type="StaticBody2D" parent="RoomD_Geo"]
+position = Vector2(2600, 1800)
+[node name="Shape" type="CollisionShape2D" parent="RoomD_Geo/Plat2"]
+shape = SubResource("plat_med")
+[node name="Visual" type="Polygon2D" parent="RoomD_Geo/Plat2"]
+polygon = PackedVector2Array(-120, -20, 120, -20, 120, 20, -120, 20)
+color = Color(0.6, 0.6, 0.6, 1)
+
+[node name="Plat3" type="StaticBody2D" parent="RoomD_Geo"]
+position = Vector2(3000, 1650)
+[node name="Shape" type="CollisionShape2D" parent="RoomD_Geo/Plat3"]
+shape = SubResource("plat_med")
+[node name="Visual" type="Polygon2D" parent="RoomD_Geo/Plat3"]
+polygon = PackedVector2Array(-120, -20, 120, -20, 120, 20, -120, 20)
+color = Color(0.6, 0.6, 0.6, 1)
+
+[node name="Plat4" type="StaticBody2D" parent="RoomD_Geo"]
+position = Vector2(3400, 1500)
+[node name="Shape" type="CollisionShape2D" parent="RoomD_Geo/Plat4"]
+shape = SubResource("plat_med")
+[node name="Visual" type="Polygon2D" parent="RoomD_Geo/Plat4"]
+polygon = PackedVector2Array(-120, -20, 120, -20, 120, 20, -120, 20)
+color = Color(0.6, 0.6, 0.6, 1)
+
+[node name="WallBlock" type="StaticBody2D" parent="RoomD_Geo"]
+position = Vector2(3600, 1850)
+[node name="Shape" type="CollisionShape2D" parent="RoomD_Geo/WallBlock"]
+shape = SubResource("wallblock_shape")
+[node name="Visual" type="Polygon2D" parent="RoomD_Geo/WallBlock"]
+polygon = PackedVector2Array(-30, -200, 30, -200, 30, 200, -30, 200)
+color = Color(0.6, 0.6, 0.6, 1)
+
+; ==================== PLAYER ====================
+
+[node name="Player" parent="." instance=ExtResource("2")]
+position = Vector2(2880, 900)
